@@ -1,0 +1,159 @@
+
+/* =========================================
+   CONFIGURAÇÕES GERAIS
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f4f7f6;
+    color: #2c3e50;
+}
+
+/* =========================================
+   CABEÇALHO
+========================================= */
+
+header {
+    background-color: #1a1a2e;
+    color: #ffffff;
+    text-align: center;
+    padding: 30px 20px;
+}
+
+header h1 {
+    font-size: 28px;
+    margin-bottom: 12px;
+    color: #ffffff;
+}
+
+header p {
+    font-size: 16px;
+    color: #dddddd;
+}
+
+/* =========================================
+   CATÁLOGO
+========================================= */
+
+.catalogo {
+    max-width: 1100px;
+    margin: 35px auto;
+    padding: 0 20px;
+
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+/* =========================================
+   CARDS DOS PRODUTOS
+========================================= */
+
+.produto1,
+.produto2,
+.produto3,
+.produto4 {
+    background-color: #ffffff;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+}
+
+/* =========================================
+   IMAGENS
+========================================= */
+
+.catalogo img {
+    width: 100%;
+    height: 220px;
+    object-fit: contain;
+    margin-bottom: 15px;
+}
+
+/* =========================================
+   TÍTULOS
+========================================= */
+
+.catalogo h3 {
+    color: #0f3460;
+    font-size: 22px;
+    margin-bottom: 12px;
+}
+
+/* =========================================
+   DESCRIÇÕES
+========================================= */
+
+.catalogo p {
+    font-size: 15px;
+    line-height: 1.6;
+    text-align: justify;
+    margin-bottom: 18px;
+}
+
+.catalogo strong {
+    display: block;
+    color: #e94560;
+    margin-top: 12px;
+    font-size: 16px;
+}
+
+/* =========================================
+   BOTÕES DE COMPRA
+========================================= */
+
+.catalogo a {
+    display: inline-block;
+    background-color: #e94560;
+    color: #ffffff;
+
+    text-decoration: none;
+    padding: 10px 25px;
+    border-radius: 6px;
+
+    font-size: 15px;
+    font-weight: bold;
+
+    transition: 0.2s;
+}
+
+.catalogo a:hover {
+    background-color: #0f3460;
+}
+
+/* =========================================
+   RESPONSIVIDADE
+========================================= */
+
+@media (max-width: 700px) {
+
+    header h1 {
+        font-size: 23px;
+    }
+
+    header p {
+        font-size: 14px;
+    }
+
+    .catalogo {
+        grid-template-columns: 1fr;
+        margin: 20px auto;
+        gap: 20px;
+    }
+
+    .catalogo img {
+        height: 200px;
+    }
+
+    .catalogo h3 {
+        font-size: 20px;
+    }
+}

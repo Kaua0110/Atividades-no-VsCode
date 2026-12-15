@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" href="img/Icon P.png" type="image/x-icon">
+    <title>DroneStart</title>
+    <link rel="stylesheet" href="Principal StartUp.css">
+
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">Drone<span>Start</span></div>
+        <nav>
+            <a href="Saiba mais StartUp.html">Saiba Mais</a>
+        </nav>
+    </header>
+    
+    <center><h1>Comece a voar hoje mesmo!</h1></center>
+    <hr>
+    <p>Drones recomendados</p>
+    <ul> <h2>DJI Mini 2 SE / DJI Mini (Série Mini em geral)</h2>
+        <br>
+        <strong>Por que é recomendado:</strong><p>É o queridinho dos iniciantes. Geralmente pesa abaixo de 249g (o que facilita bastante nas regras e burocracias), conta com GPS integrado (se perder o sinal, ele volta sozinho para o ponto de partida) e tem uma ótima estabilização de voo.</p>
+        <br>
+        <img src="img/DJI Mini 2 SE  DJI Mini.png" alt="">
+        <h2>Drones de Treino / Mini Drones (como E88 Pro ou similares)</h2>
+        <br>
+        <strong>Por que é recomendado:</strong><p>São opções muito mais baratas e que geralmente vêm com protetores de hélice. São ideais para você treinar a coordenação motora básica dentro de casa ou em espaços abertos sem o medo de bater e quebrar um equipamento caro logo no início.</p>
+        <br>
+        <img src="img/E88 Pro.png" alt="">
+        <h2><strong>DJI Mini 3 / Mini 5 Pro (para quem quer investir um pouco mais)</strong></h2>
+        <br>
+        <strong>Por que é recomendado:</strong><p>Para quem já quer começar com uma qualidade de imagem superior (4K), câmeras com estabilização avançada (gimbal) e baterias que duram bastante tempo de voo, mantendo a facilidade de pilotagem e os sistemas de segurança da DJI.</p>
+<br>
+<img src="img/DJI Mini 3  Mini 5 Pro.png" alt="">
+
+    </ul>
+<!-- SEÇÃO DO CATÁLOGO DE CATEGORIAS -->
+<section id="catalogo">
+    <center><h1>Nosso Catálogo por Categoria</h1></center>
+    
+    <div class="categorias-container">
+        
+        <!-- Opção 1: Iniciantes / Baratos -->
+        <div class="card-categoria">
+            <h2>Drones para Iniciantes</h2>
+            <p>Modelos mais baratos, fáceis de pilotar e ideais para dar os primeiros passos sem medo.</p>
+            <a href="Iniciantes StartUp.html"><button>Ver Drones Baratos</button></a>
+        </div>
+
+        <!-- Opção 2: Intermediários -->
+        <div class="card-categoria">
+            <h2>Drones Intermediários</h2>
+            <p>Equilíbrio perfeito entre custo, boa qualidade de câmera (2.7K/4K) e ótimo alcance.</p>
+            <a href="Intermediarios StartUp.html"><button>Ver Intermediários</button></a>
+        </div>
+
+        <!-- Opção 3: Profissionais / Caros -->
+        <div class="card-categoria">
+            <h2>Drones Profissionais</h2>
+            <p>Os melhores equipamentos do mercado para filmagens cinematográficas, eventos e projetos de alto nível.</p>
+            <a href="Profissionais StartUp.html"><button>Ver Drones Profissionais</button></a>
+        </div>
+
+    </div>
+</section>
+
+<!-- SEÇÃO DO QUIZ: ACHE O DRONE PERFEITO PARA VOCÊ -->
+<section id="quiz">
+    <center><h1>Ache o drone perfeito para você!</h1></center>
+    <p>Responda as 3 perguntas abaixo e a gente indica o drone ideal.</p>
+
+    <!-- Pergunta 1 -->
+    <div class="pergunta">
+        <h2>1. Qual a sua experiência com drones?</h2>
+        <label><input type="radio" name="p1" value="1"> Nunca pilotei</label><br>
+        <label><input type="radio" name="p1" value="2"> Já pilotei um pouco</label><br>
+        <label><input type="radio" name="p1" value="3"> Pilotei bastante</label>
+    </div>
+
+    <!-- Pergunta 2 -->
+    <div class="pergunta">
+        <h2>2. Quanto você quer investir?</h2>
+        <label><input type="radio" name="p2" value="1"> Pouco (o mais barato possível)</label><br>
+        <label><input type="radio" name="p2" value="2"> Um valor médio</label><br>
+        <label><input type="radio" name="p2" value="3"> Posso investir bastante</label>
+    </div>
+
+    <!-- Pergunta 3 -->
+    <div class="pergunta">
+        <h2>3. O que é mais importante para você?</h2>
+        <label><input type="radio" name="p3" value="1"> Facilidade para voar</label><br>
+        <label><input type="radio" name="p3" value="2"> Boa qualidade de câmera</label><br>
+        <label><input type="radio" name="p3" value="3"> Qualidade profissional</label>
+    </div>
+
+    <button id="botao-quiz" onclick="descobrirDrone()">Descobrir meu drone</button>
+
+    <!-- Aqui o resultado aparece -->
+    <div id="resultado"></div>
+</section>
+
+<script>
+    // Função que roda quando a pessoa clica no botão
+    function descobrirDrone() {
+
+        // 1. Pega a resposta marcada em cada pergunta
+        var r1 = document.querySelector('input[name="p1"]:checked');
+        var r2 = document.querySelector('input[name="p2"]:checked');
+        var r3 = document.querySelector('input[name="p3"]:checked');
+
+        var resultado = document.getElementById("resultado");
+
+        // 2. Se faltou responder alguma, avisa e para aqui
+        if (r1 == null || r2 == null || r3 == null) {
+            resultado.innerHTML = "<p>Responda as 3 perguntas primeiro!</p>";
+            return;
+        }
+
+        // 3. Soma os pontos (cada resposta vale 1, 2 ou 3)
+        var total = Number(r1.value) + Number(r2.value) + Number(r3.value);
+
+        // 4. Decide o drone de acordo com a soma (mínimo 3, máximo 9)
+        var nome, texto, imagem, link;
+
+        if (total <= 4) {
+            nome = "LSRC E99";
+            texto = "Barato, fácil de pilotar e perfeito para dar os primeiros passos.";
+            imagem = "img/LSRC_E99-removebg-preview.png";
+            link = "Iniciantes StartUp.html";
+        } else if (total <= 6) {
+            nome = "DJI Neo";
+            texto = "Um meio-termo ótimo entre preço, câmera e facilidade de uso.";
+            imagem = "img/DJI Neo.png";
+            link = "Intermediarios StartUp.html";
+        } else {
+            nome = "DJI Air 3S";
+            texto = "Qualidade profissional para filmagens e projetos de alto nível.";
+            imagem = "img/DJI Air 3S.png";
+            link = "Profissionais StartUp.html";
+        }
+
+        // 5. Mostra o resultado na tela
+        resultado.innerHTML =
+            "<h2>O drone perfeito para você é o " + nome + "!</h2>" +
+            "<p>" + texto + "</p>" +
+            "<img src='" + imagem + "' alt='" + nome + "'>" +
+            "<a href='" + link + "'>Ver mais drones dessa categoria</a>";
+    }
+</script>
+</body>
+</html>
